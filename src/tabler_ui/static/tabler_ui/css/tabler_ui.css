@@ -10,3 +10,19 @@ th.ti::before {
     font-family: "tabler-icons" !important;
     margin-right: 0.25rem;
 }
+
+/*
+ * Without a placeholder, the comboboxes of empty multiple selects would collapse to the height of their padding. The
+ * value has a padding of 4px and a margin of -4px.
+ */
+.combobox-value {
+    min-height: calc(1lh + 8px);
+}
+
+/*
+ * The theme switchers have their tooltip on the parent of the dropdown toggle, as Bootstrap allows only one plugin per
+ * element. Tooltips are added to the end of the body, so hide them while such a dropdown is open.
+ */
+body:has([data-bs-toggle="tooltip"] > .dropdown-menu.show) .tooltip {
+    display: none;
+}

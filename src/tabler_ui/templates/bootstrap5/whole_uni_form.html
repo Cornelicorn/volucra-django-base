@@ -1,0 +1,25 @@
+{% load crispy_forms_utils %}
+
+{% comment %}
+    The template of crispy-bootstrap5 2026.9 with data-bs-validate on the form, so Tabler marks invalid fields as soon
+    as the user leaves them instead of only after submitting. Forms with novalidate in the attrs of their helper are
+    left out.
+{% endcomment %}
+
+{% specialspaceless %}
+    {% if form_tag %}
+        <form {{ flat_attrs }}
+              method="{{ form_method }}"
+              {% if form.is_multipart %}enctype="multipart/form-data"{% endif %}
+              {% if "novalidate" not in flat_attrs %}data-bs-validate{% endif %}>
+    {% endif %}
+    {% if form_method|lower == "post" and not disable_csrf %}
+        {% csrf_token %}
+    {% endif %}
+
+    {% include "bootstrap5/display_form.html" %}
+
+    {% include "bootstrap5/inputs.html" %}
+
+    {% if form_tag %}</form>{% endif %}
+{% endspecialspaceless %}

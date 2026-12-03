@@ -65,6 +65,7 @@ TABLER_UI_SITE_NAME = "Test Site"
 
 from tabler_ui import defaults as tabler_ui_defaults
 
+FORM_RENDERER = tabler_ui_defaults.FORM_RENDERER
 CRISPY_ALLOWED_TEMPLATE_PACKS = tabler_ui_defaults.CRISPY_ALLOWED_TEMPLATE_PACKS
 CRISPY_TEMPLATE_PACK = tabler_ui_defaults.CRISPY_TEMPLATE_PACK
 DJANGO_TABLES2_TEMPLATE = tabler_ui_defaults.DJANGO_TABLES2_TEMPLATE
