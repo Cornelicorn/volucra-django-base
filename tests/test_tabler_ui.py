@@ -134,6 +134,15 @@ class LayoutTests(TestCase):
         # One for phones and one for larger screens
         self.assertContains(response, 'data-tabler-ui-set-theme="dark"', count=2)
         self.assertContains(response, "data-tabler-ui-theme-icon", count=2)
+        # On the parents of the dropdown toggles, as Bootstrap allows only one plugin per element
+        self.assertContains(response, "data-tabler-ui-tooltip", count=2)
+
+    def test_tabler_ui_js_is_loaded_before_tabler_js(self):
+        # tabler.min.js starts the comboboxes as it loads, so the selects need their attributes before
+        content = self.client.get("/accounts/login/").content.decode()
+        self.assertLess(content.index("tabler_ui/js/tabler_ui.js"), content.index("tabler_ui/dist/js/tabler.min.js"))
+        self.assertIn('data-search-placeholder="Search…"', content)
+        self.assertIn('data-no-results-text="No results found"', content)
 
     def test_error_pages(self):
         for code in 400, 403, 404, 500:
@@ -174,6 +183,8 @@ class GenericViewTests(TestCase):
         self.assertContains(response, f'href="/groups/{self.group.pk}/edit"')
         self.assertContains(response, f'href="/groups/{self.group.pk}/delete"')
         self.assertContains(response, 'data-bs-target="#id_filter_modal"')
+        # Open, edit and delete
+        self.assertContains(response, 'data-bs-toggle="tooltip"', count=3)
 
     def test_empty_list(self):
         response = self.client.get("/groups/", {"name": "nothing"})

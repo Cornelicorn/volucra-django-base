@@ -10,3 +10,11 @@ th.ti::before {
     font-family: "tabler-icons" !important;
     margin-right: 0.25rem;
 }
+
+/*
+ * Without a placeholder, the comboboxes of tabler_ui.js for empty multiple selects would collapse to the height of
+ * their padding. The value has a padding of 4px and a margin of -4px.
+ */
+.combobox-value {
+    min-height: calc(1lh + 8px);
+}

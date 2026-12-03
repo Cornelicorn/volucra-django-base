@@ -181,6 +181,22 @@ leaves the default of Tabler:
 `TABLER_UI_THEME_BASE` defaults to `"gray"`, the blue tinted gray scale of Tabler up to 1.5. Tabler 1.6 changed its
 default to `"neutral"`, set `TABLER_UI_THEME_BASE = None` for it.
 
+### Forms and tooltips
+
+`tabler_ui/js/tabler_ui.js`, included by `base.html`, sets up the forms of every page for the plugins of Tabler:
+
+- Selects become [comboboxes](https://docs.tabler.io/ui/forms/combobox) with a search field from 10 options on.
+  Multiple selects show the chosen options as tags. Single selects with an empty option, like `---------` of optional
+  fields and filters, stay native selects, as the combobox can't select the empty option again. Add the attribute
+  `data-tabler-ui-native` to keep any other select native, e.g.
+  `forms.Select(attrs={"data-tabler-ui-native": ""})`.
+- Forms get `data-bs-validate`, so invalid fields are marked as soon as the user leaves them instead of only after
+  submitting. Forms with `novalidate` are left out.
+
+Icon buttons get a tooltip with `data-bs-toggle="tooltip"` and `title`. A dropdown toggle can't have one as well, as
+Bootstrap allows only one plugin per element, so `tabler_ui.js` gives the parent of the toggle a tooltip with the
+attributes `data-tabler-ui-tooltip` and `data-bs-title`, which hides while the dropdown is open.
+
 ### Icons
 
 The [Tabler Icons](https://tabler.io/icons) webfont with the outline icons is included, e.g.
@@ -244,7 +260,7 @@ repository. It runs in the GitHub environment `pypi`, which can require an appro
 ### Updating Tabler
 
 The files in `src/tabler_ui/static/tabler_ui/dist` are copied unchanged from the npm packages, currently
-`@tabler/core` 1.7.5 and `@tabler/icons-webfont` 3.52.0:
+`@tabler/core` 1.8.1 and `@tabler/icons-webfont` 3.55.0:
 
 - `css/` and `js/`: `tabler.min.css`, `tabler-themes.min.css` and `tabler.min.js` with their source maps from
   `dist/css` and `dist/js` of `@tabler/core`
