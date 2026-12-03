@@ -2,6 +2,7 @@ import sys
 import tempfile
 from unittest import mock
 
+from django import forms
 from django.conf import settings
 from django.contrib.auth.models import Group, User
 from django.core.management import call_command
@@ -11,6 +12,7 @@ from django.template.loader import render_to_string
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 
+from tabler_ui.forms import LoginForm
 from tabler_ui.templatetags.tabler_ui import humanize_seconds, startswith, tabler_ui_theme_preference
 from volucra_base.models import UserPreferences
 
@@ -134,6 +136,8 @@ class LayoutTests(TestCase):
         # One for phones and one for larger screens
         self.assertContains(response, 'data-tabler-ui-set-theme="dark"', count=2)
         self.assertContains(response, "data-tabler-ui-theme-icon", count=2)
+        # Tooltips on the parents of the dropdown toggles, as Bootstrap allows only one plugin per element
+        self.assertContains(response, '<div class="nav-item dropdown"\n                     data-bs-toggle="tooltip"')
 
     def test_error_pages(self):
         for code in 400, 403, 404, 500:
@@ -147,6 +151,57 @@ class LayoutTests(TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertContains(response, "Not Found", status_code=404)
         self.assertContains(response, "tabler.min.css", status_code=404)
+
+
+class FormTests(SimpleTestCase):
+    """The comboboxes of FormRenderer and data-bs-validate of the crispy forms"""
+
+    def render(self, field: forms.Field) -> str:
+        form_class = type("TestForm", (forms.Form,), {"field": field})
+        return str(form_class()["field"])
+
+    def test_selects_are_comboboxes(self):
+        html = self.render(forms.ChoiceField(choices=[("a", "A"), ("b", "B")]))
+        self.assertIn('data-bs-toggle="combobox"', html)
+        self.assertIn('data-bs-search="false"', html)
+        self.assertIn('data-bs-search-placeholder="Search…"', html)
+        self.assertIn('data-bs-no-results-text="No results found"', html)
+
+    def test_search_from_10_options_on(self):
+        html = self.render(forms.ChoiceField(choices=[(i, i) for i in range(10)]))
+        self.assertIn('data-bs-search="true"', html)
+
+    def test_multiple_selects_are_comboboxes_also_with_an_empty_option(self):
+        html = self.render(forms.MultipleChoiceField(choices=[("", "None"), ("a", "A")]))
+        self.assertIn('data-bs-toggle="combobox"', html)
+
+    def test_single_selects_with_an_empty_option_stay_native(self):
+        # The combobox can't select the empty option again
+        html = self.render(forms.ChoiceField(choices=[("", "---------"), ("a", "A")], required=False))
+        self.assertNotIn("data-bs-toggle", html)
+
+    def test_selects_stay_native_with_data_tabler_ui_native(self):
+        widget = forms.Select(attrs={"data-tabler-ui-native": ""})
+        html = self.render(forms.ChoiceField(choices=[("a", "A")], widget=widget))
+        self.assertNotIn("data-bs-toggle", html)
+
+    def test_attributes_of_the_widget_take_precedence(self):
+        widget = forms.Select(attrs={"data-bs-search": "true"})
+        html = self.render(forms.ChoiceField(choices=[("a", "A")], widget=widget))
+        self.assertIn('data-bs-search="true"', html)
+
+    def test_other_widgets_are_unchanged(self):
+        html = self.render(forms.ChoiceField(choices=[("a", "A")], widget=forms.RadioSelect))
+        self.assertNotIn("data-bs-toggle", html)
+
+    def test_crispy_forms_are_validated_early(self):
+        form = LoginForm()
+        html = render_to_string("tabler_ui/registration/login.html", {"form": form})
+        self.assertRegex(html, r"<form [^>]*data-bs-validate")
+
+        form.helper.attrs = {"novalidate": ""}
+        html = render_to_string("tabler_ui/registration/login.html", {"form": form})
+        self.assertNotIn("data-bs-validate", html)
 
 
 class StaticFilesTests(SimpleTestCase):
@@ -174,6 +229,8 @@ class GenericViewTests(TestCase):
         self.assertContains(response, f'href="/groups/{self.group.pk}/edit"')
         self.assertContains(response, f'href="/groups/{self.group.pk}/delete"')
         self.assertContains(response, 'data-bs-target="#id_filter_modal"')
+        # Open, edit, delete and the two theme switchers
+        self.assertContains(response, 'data-bs-toggle="tooltip"', count=5)
 
     def test_empty_list(self):
         response = self.client.get("/groups/", {"name": "nothing"})

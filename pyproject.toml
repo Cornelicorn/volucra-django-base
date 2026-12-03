@@ -73,6 +73,8 @@ blank_line_after_tag="load,extends,endblock"
 format_attribute_template_tags=true
 format_css=true
 format_js=true
+# Block tag of crispy-forms in the overridden bootstrap5/whole_uni_form.html
+custom_blocks="specialspaceless"
 # Ignore meta description and tags
 ignore="H030,H031"
 max_blank_lines=1

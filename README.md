@@ -66,6 +66,7 @@ TEMPLATES = [
 
 from tabler_ui import defaults as tabler_ui_defaults
 
+FORM_RENDERER = tabler_ui_defaults.FORM_RENDERER
 CRISPY_ALLOWED_TEMPLATE_PACKS = tabler_ui_defaults.CRISPY_ALLOWED_TEMPLATE_PACKS
 CRISPY_TEMPLATE_PACK = tabler_ui_defaults.CRISPY_TEMPLATE_PACK
 DJANGO_TABLES2_TEMPLATE = tabler_ui_defaults.DJANGO_TABLES2_TEMPLATE
@@ -180,6 +181,24 @@ leaves the default of Tabler:
 
 `TABLER_UI_THEME_BASE` defaults to `"gray"`, the blue tinted gray scale of Tabler up to 1.5. Tabler 1.6 changed its
 default to `"neutral"`, set `TABLER_UI_THEME_BASE = None` for it.
+
+### Forms and tooltips
+
+The selects and crispy forms are rendered for the plugins of Tabler, without JavaScript of tabler_ui:
+
+- `tabler_ui.renderers.FormRenderer`, the `FORM_RENDERER` of the setup, renders the selects of all forms as
+  [comboboxes](https://docs.tabler.io/ui/forms/combobox), with a search field from 10 options on. Multiple selects show
+  the chosen options as tags. Single selects with an empty option, like `---------` of optional fields and filters,
+  stay native selects, as the combobox can't select the empty option again. Add the attribute `data-tabler-ui-native`
+  to keep any other select native, e.g. `forms.Select(attrs={"data-tabler-ui-native": ""})`. Projects with their own
+  renderer can add `tabler_ui.renderers.ComboboxRendererMixin` to it.
+- The forms of crispy forms get `data-bs-validate`, so invalid fields are marked as soon as the user leaves them
+  instead of only after submitting. Add `novalidate` to the `attrs` of the form helper to leave a form out. Forms
+  written by hand can add the attribute themselves.
+
+Icon buttons get a tooltip with `data-bs-toggle="tooltip"` and `title`. A dropdown toggle can't have one as well, as
+Bootstrap allows only one plugin per element, so the theme switchers have it on the parent of the toggle, with
+`data-bs-title`. `tabler_ui.css` hides it while the dropdown is open.
 
 ### Icons
 
