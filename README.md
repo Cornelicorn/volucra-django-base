@@ -260,7 +260,7 @@ repository. It runs in the GitHub environment `pypi`, which can require an appro
 ### Updating Tabler
 
 The files in `src/tabler_ui/static/tabler_ui/dist` are copied unchanged from the npm packages, currently
-`@tabler/core` 1.8.2 and `@tabler/icons-webfont` 3.56.0:
+`@tabler/core` 1.8.2 and `@tabler/icons-webfont` 3.57.0:
 
 - `css/` and `js/`: `tabler.min.css`, `tabler-themes.min.css` and `tabler.min.js` with their source maps from
   `dist/css` and `dist/js` of `@tabler/core`
