@@ -43,6 +43,9 @@
             {% block body %}
             {% endblock body %}
 
+            <script src="{% static "tabler_ui/js/tabler_ui.js" %}"
+                    data-search-placeholder="{% trans "Search…" %}"
+                    data-no-results-text="{% trans "No results found" %}"></script>
             <script src="{% static "tabler_ui/dist/js/tabler.min.js" %}"></script>
 
             {% block scripts %}
