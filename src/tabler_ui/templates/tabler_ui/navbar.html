@@ -13,7 +13,9 @@
             <a class="navbar-brand" href="/">{% tabler_ui_setting "SITE_NAME" %}</a>
         {% endblock navbar_brand %}
 
-        <div class="d-md-none dropdown ms-auto me-2 nav-item">
+        <div class="d-md-none dropdown ms-auto me-2 nav-item"
+             data-tabler-ui-tooltip
+             data-bs-title="{% trans "Theme" %}">
             {% include "tabler_ui/includes/theme_switcher.html" with dropdown_id="id_theme_dropdown_mobile" %}
         </div>
 
@@ -34,7 +36,9 @@
             </div>
 
             <div class="nav-item navbar-nav order-last">
-                <div class="nav-item dropdown">
+                <div class="nav-item dropdown"
+                     data-tabler-ui-tooltip
+                     data-bs-title="{% trans "Theme" %}">
                     {% include "tabler_ui/includes/theme_switcher.html" with dropdown_id="id_theme_dropdown" %}
                 </div>
 
