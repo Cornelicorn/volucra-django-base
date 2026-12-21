@@ -251,9 +251,14 @@ uv run mypy
 
 ### Releases
 
-Set the new version in `pyproject.toml`, commit it and push a tag with the same version, e.g. `v0.2.0`. The release
-workflow then builds the package and drafts a GitHub release with the wheel, the source distribution and generated
-release notes, which only has to be published. It fails if the tag doesn't match the version in `pyproject.toml`.
+Notable changes go to the section `Unreleased` of [`CHANGELOG.md`](CHANGELOG.md) in the pull request that makes them.
+For a release, rename that section to the new version and date and link it to the changes since the previous version,
+e.g. `## [0.2.0](https://github.com/Cornelicorn/volucra-django-base/compare/v0.1.0...v0.2.0) - 2026-12-21`. Above it,
+add an empty `Unreleased` section which links to the changes since the new version. Set the same version in
+`pyproject.toml`, commit both and push a tag with the version, e.g. `v0.2.0`. The release workflow then builds the package and drafts a GitHub release with the
+wheel, the source distribution and the release notes, which only has to be published. The release notes are the
+section of the version in the changelog, followed by the generated list of pull requests. The workflow fails if the tag
+doesn't match the version in `pyproject.toml` or the changelog has no section for it.
 
 Publishing the release starts the publish workflow, which uploads the wheel and the source distribution of the release
 to PyPI with [Trusted Publishing](https://docs.pypi.org/trusted-publishers/), so no API token is stored in the
