@@ -1159,7 +1159,7 @@ wheels = [
 
 [[package]]
 name = "volucra-django-base"
-version = "0.2.0"
+version = "0.2.1"
 source = { editable = "." }
 dependencies = [
     { name = "crispy-bootstrap5" },
