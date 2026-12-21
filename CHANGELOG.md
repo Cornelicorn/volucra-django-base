@@ -2,6 +2,10 @@
 
 ## [Unreleased](https://github.com/Cornelicorn/volucra-django-base/compare/v0.2.0...HEAD)
 
+### Fixed
+
+- Long options of the comboboxes wrap, instead of the menu growing beyond the screen on phones.
+
 ## [0.2.0](https://github.com/Cornelicorn/volucra-django-base/compare/v0.1.0...v0.2.0) - 2026-12-21
 
 ### Breaking changes

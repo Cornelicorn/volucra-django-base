@@ -19,6 +19,15 @@ th.ti::before {
     min-height: calc(1lh + 8px);
 }
 
+/* Wrap long options of comboboxes instead of letting the menu grow beyond the screen on phones */
+.combobox-menu {
+    max-width: 100%;
+}
+
+.combobox-menu .dropdown-item {
+    white-space: normal;
+}
+
 /*
  * The theme switchers have their tooltip on the parent of the dropdown toggle, as Bootstrap allows only one plugin per
  * element. Tooltips are added to the end of the body, so hide them while such a dropdown is open.
