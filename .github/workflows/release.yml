@@ -28,7 +28,22 @@ jobs:
       - name: Build the package
         run: uv build
 
+      - name: Take the release notes from the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! awk -v heading="## [$version]" '
+            /^## / { if (found) exit; found = index($0, heading) == 1; seen = seen || found; next }
+            found
+            END { exit !seen }
+          ' CHANGELOG.md > release-notes.md; then
+            echo "::error::CHANGELOG.md has no section for $version"
+            exit 1
+          fi
+
       - name: Draft the release with the built package
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
+        # The generated notes, e.g. the dependency updates, follow the ones of the changelog
+        run: >-
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --title "$GITHUB_REF_NAME"
+          --notes-file release-notes.md --generate-notes
