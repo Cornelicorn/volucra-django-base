@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased](https://github.com/Cornelicorn/volucra-django-base/compare/v0.2.0...HEAD)
+## [Unreleased](https://github.com/Cornelicorn/volucra-django-base/compare/v0.2.1...HEAD)
+
+## [0.2.1](https://github.com/Cornelicorn/volucra-django-base/compare/v0.2.0...v0.2.1) - 2026-12-21
 
 ### Fixed
 
