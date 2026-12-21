@@ -269,8 +269,9 @@ The files in `src/tabler_ui/static/tabler_ui/dist` are copied unchanged from the
 - `tabler-icons/`: `tabler-icons.min.css` from `dist` of `@tabler/icons-webfont` and the fonts in `dist/fonts` it
   references
 
-The tests run `collectstatic` with `ManifestStaticFilesStorage`, which fails if a stylesheet references a missing
-file.
+`scripts/update-tabler.sh` replaces them and updates the versions above, with the latest versions on npm or the ones
+given, e.g. `scripts/update-tabler.sh 1.8.4 3.60.0`. The tests run `collectstatic` with `ManifestStaticFilesStorage`,
+which fails if a stylesheet references a missing file.
 
 ### Dependency updates
 
