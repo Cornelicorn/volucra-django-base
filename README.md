@@ -202,10 +202,9 @@ Bootstrap allows only one plugin per element, so the theme switchers have it on 
 
 ### Icons
 
-The [Tabler Icons](https://tabler.io/icons) webfont with the outline icons is included, e.g.
-`<i class="ti ti-pencil"></i>`. The browser only downloads the parts of the font with icons shown on the page. The
-filled icons aren't included: their stylesheet uses the same class names as the outline icons, so both can't be used
-on one page.
+The [Tabler Icons](https://tabler.io/icons) webfont is included with the outline icons, e.g.
+`<i class="ti ti-pencil"></i>`, and the filled icons with the suffix `-filled`, e.g.
+`<i class="ti ti-heart-filled"></i>`. The browser only downloads the parts of the font with icons shown on the page.
 
 ### User preferences
 
@@ -263,7 +262,7 @@ repository. It runs in the GitHub environment `pypi`, which can require an appro
 ### Updating Tabler
 
 The files in `src/tabler_ui/static/tabler_ui/dist` are copied unchanged from the npm packages, currently
-`@tabler/core` 1.8.5 and `@tabler/icons-webfont` 3.52.0:
+`@tabler/core` 1.8.5 and `@tabler/icons-webfont` 3.61.0:
 
 - `css/` and `js/`: `tabler.min.css`, `tabler-themes.min.css` and `tabler.min.js` with their source maps from
   `dist/css` and `dist/js` of `@tabler/core`
